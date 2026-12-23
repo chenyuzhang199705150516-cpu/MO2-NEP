@@ -1,0 +1,218 @@
+{
+  "inputs": {
+    "data_file": "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/dataset/train.xyz",
+    "valid_file": "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/dataset/valid.xyz",
+    "validation": "geometry-grouped-stratified",
+    "split_manifest": "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/dataset/split.json",
+    "n_train": 368,
+    "n_valid": 41
+  },
+  "training": {
+    "summary": {
+      "lnep_enabled": true,
+      "lambda_smooth": 0.01,
+      "lambda_smooth_schedule": "constant",
+      "lnep_smooth_mode": "variance",
+      "total_epochs": 4569,
+      "optimizer_steps": 9138,
+      "message_version": 2,
+      "training_math_version": 2,
+      "dataset_fingerprint": {
+        "train": {
+          "path": "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/dataset/train.xyz",
+          "sha256": "48c1d178c0839a7667b7cc4a67daa73b742c237d37e3be394af462356865eeb8"
+        },
+        "valid": {
+          "path": "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/dataset/valid.xyz",
+          "sha256": "fe3fa857b5f04667f4180d566be37637ef81317d3d9401152ecf58841014bb77"
+        }
+      },
+      "training_budget": {
+        "planned_epochs": 5000,
+        "batches_per_rank_per_epoch": 2,
+        "optimizer_steps_per_epoch": 2,
+        "planned_optimizer_steps": 10000,
+        "planned_stage1_optimizer_steps": 7998,
+        "effective_full_batch_structures": 288,
+        "per_rank_batch_structures": 144,
+        "world_size": 2
+      },
+      "scheduler_monitor": "selection",
+      "gradient_bucket_mb": 8.0,
+      "prediction_interval": 0,
+      "selection_dataset": "valid",
+      "maximum_initial_regression": null,
+      "initialization": null,
+      "initial_metrics": null,
+      "freeze_base_steps": 0,
+      "residual_lr_scale": 1.0,
+      "b1_calibration_seconds": 398.4801158674527,
+      "best_epoch": 4269,
+      "best_val_loss": 2.0653100141290275,
+      "best_selection_loss": 2.0653100141290275,
+      "best_selection_weights": {
+        "energy": 100.0,
+        "force": 20.0,
+        "virial": 20.0
+      },
+      "deploy_path": "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/nep5_best.pt",
+      "final_path": "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/nep5_final.pt",
+      "n_train_structures": 368,
+      "n_valid_structures": 41,
+      "device": "cuda:0",
+      "precision": "float32",
+      "run_seed": 42,
+      "optimizer": "soap",
+      "loss_type": "rmse",
+      "nep5_loss": "rmse",
+      "swa_start": null,
+      "nep5_rmse_epsilon": 1e-08,
+      "metrics": {
+        "optimizer_steps": 8538,
+        "scheduler_monitor": "selection",
+        "scheduler_metric": 2.0653128225078725,
+        "scheduler_ramp_pending": false,
+        "selection_loss": 2.0653100141290275,
+        "loss_weights": [
+          100.0,
+          20.0,
+          20.0
+        ],
+        "lambda_smooth": 0.01,
+        "energy_metric_source": "post-training inference on deployed best checkpoint",
+        "force_virial_metric_source": "post-training inference on deployed best checkpoint",
+        "b1_shift": 0.00017164991088751432,
+        "train_energy_bias_ev_atom": 0.0,
+        "calibration_seconds": 0.08833449403755367,
+        "global_label_counts": {
+          "energy_structures": 368.0,
+          "force_atoms": 26496.0,
+          "virial_structures": 368.0
+        },
+        "gradient_module_rms_norms": {
+          "radial": 238.27550197985104,
+          "channel_mix": 0.0,
+          "gate": 0.0,
+          "message": 0.0,
+          "head": 0.0,
+          "fitting_nets": 333.3613373653279
+        },
+        "gradient_norm_mean_before_clip": 344.4273986816406,
+        "gradient_clip_fraction": 1.0,
+        "weighted_rmse_terms": [
+          0.07156282300153383,
+          1.1438721998733503,
+          0.30735060426162314
+        ],
+        "optimized_loss_terms": {
+          "energy": 0.08048165589570999,
+          "force": 1.1535511016845703,
+          "virial": 0.31317687034606934
+        },
+        "epoch": 4269,
+        "train_loss": 1.5473694801330566,
+        "train_rmse_e_meV": 0.7156317128445013,
+        "train_rmse_f_ev_ang": 0.057224703636952645,
+        "train_rmse_v_meV": 15.963863625853058,
+        "val_rmse_e_meV": 1.02092772439287,
+        "val_rmse_f_ev_ang": 0.07377782929628825,
+        "val_rmse_v_meV": 24.383032788198772,
+        "lr": 0.00014699999999999997,
+        "learning_rates": [
+          0.00014699999999999997
+        ],
+        "base_frozen_at_epoch_end": false,
+        "message_diagnostics": null,
+        "epoch_seconds": 0.43943240493535995,
+        "peak_cuda_memory_mb": 3388.05810546875,
+        "score": 0.10837013932841572,
+        "metrics_source": "post-training inference on deployed best checkpoint"
+      },
+      "last_epoch_metrics": {
+        "optimizer_steps": 9138,
+        "scheduler_monitor": "selection",
+        "scheduler_metric": 2.0882715359381514,
+        "scheduler_ramp_pending": false,
+        "selection_loss": 2.0882715359381514,
+        "loss_weights": [
+          100.0,
+          20.0,
+          20.0
+        ],
+        "lambda_smooth": 0.01,
+        "energy_metric_source": "fixed epoch-final model after train-only b1 calibration",
+        "force_virial_metric_source": "online training batches before parameter updates",
+        "b1_shift": 4.733415491483062e-06,
+        "train_energy_bias_ev_atom": 0.0,
+        "calibration_seconds": 0.08462409500498325,
+        "global_label_counts": {
+          "energy_structures": 368.0,
+          "force_atoms": 26496.0,
+          "virial_structures": 368.0
+        },
+        "gradient_module_rms_norms": {
+          "radial": 51.34683116135308,
+          "channel_mix": 0.0,
+          "gate": 0.0,
+          "message": 0.0,
+          "head": 0.0,
+          "fitting_nets": 74.74284690900194
+        },
+        "gradient_norm_mean_before_clip": 75.6076431274414,
+        "gradient_clip_fraction": 1.0,
+        "weighted_rmse_terms": [
+          0.07309312103001657,
+          1.1337471378484265,
+          0.27496300246165956
+        ],
+        "optimized_loss_terms": {
+          "energy": 0.07300993800163269,
+          "force": 1.161088228225708,
+          "virial": 0.2747567296028137
+        },
+        "epoch": 4569,
+        "train_loss": 1.5090149641036987,
+        "train_rmse_e_meV": 0.7309312103001657,
+        "train_rmse_f_ev_ang": 0.056687356892421326,
+        "train_rmse_v_meV": 13.748150123082977,
+        "val_rmse_e_meV": 1.2367749052739703,
+        "val_rmse_f_ev_ang": 0.07406265312663923,
+        "val_rmse_v_meV": 24.16704914389848,
+        "lr": 5.931980228999994e-06,
+        "learning_rates": [
+          5.931980228999994e-06
+        ],
+        "base_frozen_at_epoch_end": false,
+        "message_diagnostics": null,
+        "epoch_seconds": 0.3831400399794802,
+        "peak_cuda_memory_mb": 3361.74072265625,
+        "score": 0.11059745132327742
+      },
+      "score": 0.10837013932841572,
+      "rmse_e": 0.00102092772439287,
+      "rmse_f": 0.07377782929628825,
+      "rmse_v": 0.024383032788198773,
+      "train_time_seconds": 2268.4069690704346,
+      "prediction_files": [
+        "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/energy_train.out",
+        "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/force_train.out",
+        "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/virial_train.out",
+        "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/stress_train.out",
+        "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/energy_test.out",
+        "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/force_test.out",
+        "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/virial_test.out",
+        "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/stress_test.out"
+      ],
+      "prediction_time_seconds": 0.5809777050744742,
+      "wall_time_seconds": 2269.363954782486
+    },
+    "score": 0.10837013932841572,
+    "rmse_e": 0.00102092772439287,
+    "rmse_f": 0.07377782929628825,
+    "rmse_v": 0.024383032788198773,
+    "n_epochs": 4569,
+    "train_time": 2268.4069690704346
+  },
+  "deploy_path": "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/nep5_best.pt",
+  "nep_txt": "/media/zjq/EAGET\u5fc6\u63771/rutile-shuju/TiO2-136/05.train/LNEP/output/nep5_best.txt"
+}
